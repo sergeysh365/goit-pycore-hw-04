@@ -11,22 +11,22 @@ def get_cats_info(path) -> list[dict]:
         with open(path, "r", encoding="utf-8") as file:
             for line in file:
                 clean_line = line.strip()
-                cat_id, name, age = clean_line.split(",") # розпаковка елементів рядка
-                cats_info.append({
-                      "id": cat_id,
-                      "name": name,
-                      "age": age
-                })
+                try:
+                        cat_id, name, age = clean_line.split(",") # розпаковка елементів рядка
+                        cats_info.append({
+                            "id": cat_id,
+                            "name": name,
+                            "age": age,
+                            })
+                except ValueError:
+                      continue
             return cats_info
 
     except FileNotFoundError:
             print(f"Помилка: файл '{path}' не знайдено.")
             return []
     except UnicodeDecodeError:
-            print(f"Некоректне кодування даних фалу '{path}'.")
-            return []
-    except ValueError:
-            print(f"Неправильний формат даних фалу '{path}'.")
+            print(f"Некоректне кодування даних файлу '{path}'.")
             return []
                 
     
